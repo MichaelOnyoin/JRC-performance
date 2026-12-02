@@ -1,3 +1,4 @@
+
 import {defineConfig, loadEnv} from 'vite';
 
 export default defineConfig(({mode}) => {
@@ -5,7 +6,7 @@ export default defineConfig(({mode}) => {
   return {
     
     define: {
-      'process.env.VITE_API_URL': JSON.stringify(env.VITE_API_URL),
+      'process.env.API_URL': JSON.stringify(env.VITE_API_URL),
     },
     
     server: {

@@ -12,9 +12,9 @@ export default function Profile(){
         {data&&<>
             <div className="profile-intro"><div><h2>{data.employee.name}</h2><p>{data.employee.team} · {data.employee.service_line}</p></div><span>{data.employee.email}</span></div>
             <div className="cards profile-cards">
-                <div><b>{number(data.total_score)}</b><span>Total score</span></div>
-                <div><b>{number(data.actual_sum)}</b><span>Actual sum</span></div>
-                <div><b>{data.points.length}</b><span>Months with recorded performance</span></div>
+                <div><b>{number(data.average_score)}</b><span>Average score per recorded month</span></div>
+                {/* <div><b>{number(data.actual_sum)}</b><span>Actual sum</span></div> */}
+                <div><b>{data.recorded_months}</b><span>Months with recorded performance</span></div>
             </div>
             <div className="panel"><h2>Performance by month</h2>
                 {data.points.length?<ResponsiveContainer width="100%" height={340}>

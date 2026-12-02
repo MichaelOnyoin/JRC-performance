@@ -22,10 +22,10 @@ function SideLink({to,icon,children,onClick}){
 export default function Layout(){
     const nav=useNavigate();
     const[user,setUser]=useState(null);
-    const[collapsed,setCollapsed]=useState(()=>localStorage.getItem('hlb-sidebar-collapsed')==='true');
+    const[collapsed,setCollapsed]=useState(()=>localStorage.getItem('jrc-sidebar-collapsed')==='true');
     const[mobileOpen,setMobileOpen]=useState(false);
     useEffect(()=>{api('/api/auth/me').then(setUser).catch(()=>{});},[]);
-    useEffect(()=>{localStorage.setItem('hlb-sidebar-collapsed',String(collapsed));},[collapsed]);
+    useEffect(()=>{localStorage.setItem('jrc-sidebar-collapsed',String(collapsed));},[collapsed]);
     function toggleSidebar(){
         if(window.matchMedia('(max-width: 820px)').matches)setMobileOpen(open=>!open);
         else setCollapsed(value=>!value);
@@ -43,11 +43,12 @@ export default function Layout(){
         </header>
         <div className={`shell${collapsed?' sidebar-collapsed':''}${mobileOpen?' mobile-nav-open':''}`}>
             <aside aria-label="Main navigation">
-                {user?.role==='Employee'?<>
+                {user&&<>
                     <SideLink to="/profile" icon="profile" onClick={closeMobile}>My Profile</SideLink>
                     <SideLink to="/my-kpis" icon="kpis" onClick={closeMobile}>My KPI actuals</SideLink>
-                </>:<SideLink to="/dashboard" icon="dashboard" onClick={closeMobile}>Partner Dashboard</SideLink>}
-                {user?.role!=='Employee'&&<>
+                </>}
+                {user&&user.role!=='Employee'&&<>
+                    {(user.role==='Admin'||user.role==='Partner'||user.role==='Manager')&&<SideLink to="/dashboard" icon="dashboard" onClick={closeMobile}>Partner Dashboard</SideLink>}
                     <SideLink to="/entries" icon="entries" onClick={closeMobile}>KPI Entries</SideLink>
                     <SideLink to="/employees" icon="employees" onClick={closeMobile}>Employees</SideLink>
                     {user?.role==='Admin'&&<SideLink to="/users" icon="users" onClick={closeMobile}>Users</SideLink>}
