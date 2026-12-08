@@ -5,8 +5,8 @@ const teamOptions=[
     {label:'HLB Jim Roberts',value:'HLB JIM ROBERTS'},
     {label:'Jim Roberts Consulting',value:'JIM ROBERTS CONSULTING'}
 ];
-const serviceLineOptions=['Unassigned','Internal Audit','External Audit'];
-const emptyForm={name:'',email:'',team:'',service_line:''};
+const serviceLineOptions=['Unassigned','Internal Audit','Audit & Assurance','Consultancy Services','Finance & Admin','People & Culture','IT Services','Tax & Secretarial'];
+const emptyForm={ name:'', email:'', team:'', service_line:''};
 
 export default function Employees(){
     const[rows,setRows]=useState([]),[supervisors,setSupervisors]=useState([]),[supervision,setSupervision]=useState([]),[draftSupervisor,setDraftSupervisor]=useState({}),[form,setForm]=useState(emptyForm),[error,setError]=useState(''),[message,setMessage]=useState(''),[isAdmin,setIsAdmin]=useState(false),[role,setRole]=useState(''),[loading,setLoading]=useState(true),[savingSupervisor,setSavingSupervisor]=useState(null),[deletingEmployee,setDeletingEmployee]=useState(null);
