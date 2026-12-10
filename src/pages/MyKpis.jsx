@@ -61,11 +61,12 @@ export default function MyKpis(){
                         {editable&&<div className="actions"><button className="secondary" disabled={isBusy||bulkSubmitting} onClick={()=>save(row)}>{isBusy?'Saving…':'Save draft'}</button><button disabled={isBusy||bulkSubmitting||row.actual===''||row.actual==null} onClick={()=>submit(row)}>Submit for review</button></div>}
                     </div>
                     {row.supervisor_comments&&<div className="review-note"><b>Supervisor feedback</b><p>{row.supervisor_comments}</p></div>}
+                    {row.manager_comments&&<div className="review-note"><b>Manager feedback</b><p>{row.manager_comments}</p></div>}
                     {row.partner_comments&&<div className="review-note"><b>Partner feedback</b><p>{row.partner_comments}</p></div>}
                 </article>
             })}</div>
         }
-        {!loading&&rows.length>0&&<div className="my-kpi-bulk-submit"><div><b>Submit all KPI entries for this month</b><p>{editableRows.length?`${editableRows.length} draft or rejected entries will be sent to your assigned Supervisor, then to a Partner for final approval.`:'There are no draft or rejected entries to submit.'}</p>{editableRows.length>0&&!bulkReady&&<small>Enter an actual for every editable KPI to enable submission.</small>}</div><button disabled={!bulkReady||bulkSubmitting||busy!==null} onClick={submitAll}>{bulkSubmitting?'Submitting…':`Submit all ${editableRows.length} for review`}</button></div>}
+        {!loading&&rows.length>0&&<div className="my-kpi-bulk-submit"><div><b>Submit all KPI entries for this month</b><p>{editableRows.length?`Entries follow the assigned approval route: Supervisor → Manager → Partner. Managers’ own entries go directly to their assigned Partner.`:'There are no draft or rejected entries to submit.'}</p>{editableRows.length>0&&!bulkReady&&<small>Enter an actual for every editable KPI to enable submission.</small>}</div><button disabled={!bulkReady||bulkSubmitting||busy!==null} onClick={submitAll}>{bulkSubmitting?'Submitting…':`Submit all ${editableRows.length} for review`}</button></div>}
         {!loading&&rows.length>0&&<div className="monthly-score-total"><span>Sum of scores for this month</span><b>{totalScore.toFixed(2)}</b></div>}
     </section>
 }

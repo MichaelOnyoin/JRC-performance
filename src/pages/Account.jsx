@@ -1,5 +1,7 @@
 import{useState}from'react';
 import{api}from'../api';
+import ErrorNotification from'../components/ErrorNotification';
+
 
 export default function Account(){
     const[currentPassword,setCurrentPassword]=useState(''),[newPassword,setNewPassword]=useState(''),[confirmPassword,setConfirmPassword]=useState(''),[error,setError]=useState(''),[message,setMessage]=useState(''),[saving,setSaving]=useState(false);
@@ -15,7 +17,9 @@ export default function Account(){
     }
     return <section>
         <div className="pagehead"><div><h1>Account</h1><p>Update your sign-in password.</p></div></div>
-        {error&&<div className="error">{error}</div>}{message&&<div className="notice">{message}</div>}
+        {error&&<div className="error">{error}</div>}
+        <ErrorNotification message={error} onClose={()=>setError('')}/>
+        {message&&<div className="notice">{message}</div>}
         <form className="panel account-password-form" onSubmit={submit}>
             <label>Current password<input type="password" autoComplete="current-password" value={currentPassword} onChange={event=>setCurrentPassword(event.target.value)} required/></label>
             <label>New password<input type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={event=>setNewPassword(event.target.value)} required/></label>

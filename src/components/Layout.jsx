@@ -49,12 +49,15 @@ export default function Layout(){
                     <SideLink to="/my-kpis" icon="kpis" onClick={closeMobile}>My KPI actuals</SideLink>
                 </>}
                 {user&&user.role!=='Employee'&&<>
-                    {(user.role==='Admin'||user.role==='Partner'||user.role==='Manager')&&<SideLink to="/dashboard" icon="dashboard" onClick={closeMobile}>Partner Dashboard</SideLink>}
+                    {(user.role==='Admin'||user.role==='Partner')&&
+                    <SideLink to="/dashboard" icon="dashboard" onClick={closeMobile}>Partner Dashboard</SideLink>}
                     <SideLink to="/entries" icon="entries" onClick={closeMobile}>KPI Entries</SideLink>
                     <SideLink to="/employees" icon="employees" onClick={closeMobile}>Employees</SideLink>
                     <SideLink to="/account" icon="account" onClick={closeMobile}>Account</SideLink>
-                    {user?.role==='Admin'&&<SideLink to="/users" icon="users" onClick={closeMobile}>Users</SideLink>}
-                    {(user?.role==='Admin'||user?.role==='Partner')&&<SideLink to="/admin" icon="admin" onClick={closeMobile}>Administration</SideLink>}
+                    {user?.role==='Admin'&&
+                     <SideLink to="/users" icon="users" onClick={closeMobile}>Users</SideLink>}
+                    {(user?.role==='Admin'||user?.role==='Partner')&&
+                    <SideLink to="/admin" icon="admin" onClick={closeMobile}>Administration</SideLink>}
                 </>}
                 {user?.role==='Employee'&&<SideLink to="/account" icon="account" onClick={closeMobile}>Account</SideLink>}
             </aside>

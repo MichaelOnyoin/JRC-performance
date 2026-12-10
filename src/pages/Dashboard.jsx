@@ -1,6 +1,8 @@
 import {useEffect, useState} from 'react';
 import {api} from '../api';
 import {BarChart,Bar,LineChart,Line,XAxis,YAxis,Tooltip,ResponsiveContainer,CartesianGrid} from 'recharts';
+import ErrorNotification from'../components/ErrorNotification';
+
 const canonicalTeam=team=>{
     const normalized=String(team||'').trim().toLowerCase().replace(/\s+/g,' ');
     if(normalized==='hlb jim roberts')return 'HLB Jim Roberts';
@@ -50,8 +52,8 @@ export default function Dashboard(){
              <button onClick={load}>Load dashboard</button>
             </div>
             </div>
-            {error&&
-            <div className="error">{error}</div>}
+            {error&& <div className="error">{error}</div>}
+            <ErrorNotification message={error} onClose={()=>setError('')}/>
             {data&&<>
             <div className="cards">
                 <div>

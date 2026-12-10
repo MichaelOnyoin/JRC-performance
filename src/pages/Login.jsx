@@ -1,6 +1,7 @@
 import { useState } from'react';
 import { useNavigate } from'react-router-dom';
 import { login } from'../api';
+import ErrorNotification from'../components/ErrorNotification';
 
 export default function Login()
 {
@@ -32,9 +33,8 @@ export default function Login()
             <img className="auth-logo" src="/jrc-logo-horizontal.png" alt="Jim Roberts Consulting"/>
             <h1>Performance Hub</h1>
             <p>Sign in to manage firm-wide performance.</p>
-            {error&&<div className="error">{error}
-                </div>
-            }
+            {error&&<div className="error">{error}</div>}
+            <ErrorNotification message={error} onClose={()=>setError('')}/>
             <label>Email<input value={email} onChange={e=>setEmail(e.target.value)} type="email" required/></label>
             <label>Password<input value={password} onChange={e=>setPassword(e.target.value)} type="password" required/></label>
             <p className="auth-switch"><a href="/forgot-password">Forgot your password?</a></p>
