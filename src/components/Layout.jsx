@@ -48,6 +48,7 @@ export default function Layout(){
                     <SideLink to="/profile" icon="profile" onClick={closeMobile}>My Profile</SideLink>
                     <SideLink to="/my-kpis" icon="kpis" onClick={closeMobile}>My KPI actuals</SideLink>
                 </>}
+                
                 {user&&user.role!=='Employee'&&<>
                     {(user.role==='Admin'||user.role==='Partner')&&
                     <SideLink to="/dashboard" icon="dashboard" onClick={closeMobile}>Partner Dashboard</SideLink>}

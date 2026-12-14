@@ -12,6 +12,8 @@ const canonicalTeam=team=>{
 export default function Dashboard(){
     const[month,setMonth]=useState(new Date().toISOString().slice(0,7)+'-01'),[data,setData]=useState(null),[employees,setEmployees]=useState([]),[employeeId,setEmployeeId]=useState(''),[fromMonth,setFromMonth]=useState(()=>`${new Date().getFullYear()}-01`),[toMonth,setToMonth]=useState(()=>`${new Date().getFullYear()}-12`),[trend,setTrend]=useState(null),[trendError,setTrendError]=useState(''),[error,setError]=useState(''),[teamFilter,setTeamFilter]=useState('All');
     const scoreEmployees=data?.employees.filter(employee=>teamFilter==='All'||canonicalTeam(employee.team)===teamFilter)||[];
+    const rankingEmployees=scoreEmployees;
+    const trendEmployees=employees.filter(employee=>teamFilter==='All'||canonicalTeam(employee.team)===teamFilter);
     useEffect(()=>
     {
         api('/api/employees').then(result=>
@@ -20,6 +22,10 @@ export default function Dashboard(){
             if(result.length)setEmployeeId(String(result[0].id));
         }).catch(e=>setError(e.message));
     },[]);
+    useEffect(()=>{
+        if(trendEmployees.some(employee=>String(employee.id)===employeeId))return;
+        setEmployeeId(trendEmployees.length?String(trendEmployees[0].id):'');
+    },[teamFilter,employees,employeeId]);
     useEffect(()=>
     {
         if(!employeeId){setTrend(null);return;}
@@ -93,12 +99,13 @@ export default function Dashboard(){
                 <div className="actions employee-trend-filters">
                     <label>Employee
                         <select value={employeeId} onChange={e=>setEmployeeId(e.target.value)}>
-                            {employees.map(employee=><option key={employee.id} value={employee.id}>{employee.name} (ID {employee.id})</option>)}
+                            {trendEmployees.map(employee=><option key={employee.id} value={employee.id}>{employee.name} (ID {employee.id})</option>)}
                         </select>
                     </label>
                     <label>From month<input type="month" value={fromMonth} max={toMonth} onChange={e=>e.target.value&&setFromMonth(e.target.value)}/></label>
                     <label>To month<input type="month" value={toMonth} min={fromMonth} onChange={e=>e.target.value&&setToMonth(e.target.value)}/></label>
                 </div>
+                {trendEmployees.length===0&&<p>No employees are assigned to this company.</p>}
                 {trendError&&<div className="error">{trendError}</div>}
                 {trend&&<ResponsiveContainer width="100%" height={300}>
                     <LineChart data={trend.points}><CartesianGrid strokeDasharray="3 3"/>
@@ -121,14 +128,14 @@ export default function Dashboard(){
                         </tr>
                     </thead>
                     <tbody>
-                        {[...data.employees].sort((a,b)=>b.total_score-a.total_score).map(x=>
+                        {rankingEmployees.length?[...rankingEmployees].sort((a,b)=>b.total_score-a.total_score).map(x=>
                         <tr key={x.employee_id}>
                             <td>{x.employee}</td>
                             <td>{x.team}</td>
                             <td>{x.total_score.toFixed(3)}</td>
                             <td>{x.percentage_score.toFixed(1)} %</td>
                         </tr>
-                        )}
+                        ):<tr><td colSpan="4">No employees found for this company in the selected month.</td></tr>}
                     </tbody>
                 </table>
             </div></>}
